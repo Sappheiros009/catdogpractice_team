@@ -1,7 +1,7 @@
 ﻿Damage = Attacker.ATK - Target.DEF
 Target.HP = Target.HP - Damage
-CriticalChance = 100%
-CriticalMultiplier = 5
+CriticalChance = 50%
+CriticalMultiplier = 2
 OnDeath: RestoreFullHP()
 FriendlyFire = true
 
@@ -9,7 +9,7 @@ FriendlyFire = true
 // 일반 공격은 DealDamage(Target, Max(0, Attacker.ATK - Target.DEF))로 호출한다.
 DealDamage(target, amount):
     if target == 없음 or target.HP <= 0: return 실패
-    target.HP = Max(0, target.HP - Max(0, amount))
+    target.HP = Max(1, target.HP - Max(1, amount))
     if target.HP == 0: OnDeath(target)
     return 성공
 
